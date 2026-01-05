@@ -1,0 +1,58 @@
+<div [dir]="dir()" class="launch-list-container">
+  <div class="header">
+    <h1 class="title">SpaceX Launches 2022</h1>
+    <div class="controls">
+      <button class="btn btn-primary" (click)="refresh()">Refresh</button>
+      <button class="btn btn-secondary" (click)="toggleDirection()">
+        {{ dir() === 'ltr' ? 'RTL' : 'LTR' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="search-box">
+    <input
+      type="text"
+      placeholder="Search launches by name..."
+      [value]="searchText()"
+      (input)="onSearchInput($event)"
+      class="search-input"
+    />
+  </div>
+
+  <div class="content">
+    @if (loading()) {
+      <div class="loading">
+        <p>Loading launches...</p>
+      </div>
+    }
+
+    @if (error()) {
+      <div class="error">
+        <p>{{ error() }}</p>
+        <button class="btn btn-primary" (click)="refresh()">Try Again</button>
+      </div>
+    }
+
+    @if (!loading() && !error()) {
+      <div class="launches-grid">
+        @if (filteredLaunches().length === 0) {
+          <div class="no-results">
+            <p>
+              {{
+                searchText()
+                  ? 'No launches found matching your search.'
+                  : 'No launches available.'
+              }}
+            </p>
+          </div>
+        }
+
+        @for (launch of filteredLaunches(); track launch.id) {
+          <app-launch-card
+            [launch]="launch"
+          ></app-launch-card>
+        }
+      </div>
+    }
+  </div>
+</div>

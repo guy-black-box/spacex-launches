@@ -1,0 +1,26 @@
+<div class="card">
+  @if (getImageUrl()) {
+    <div class="card-image">
+      <img [ngSrc]="getImageUrl()" [alt]="launch().name" fill />
+    </div>
+  }
+  <div class="card-content">
+    <h3 class="card-title">{{ launch().name }}</h3>
+    <p class="card-date">{{ launch().date_utc | date:'dd.MM.yyyy HH:mm' }}</p>
+    <div class="card-status">
+      <span class="status-badge" [ngClass]="getStatusClass()">
+        {{ getStatusText() }}
+      </span>
+    </div>
+    @if (launch().details) {
+      <p class="card-details">
+        {{ launch().details }}
+      </p>
+    }
+    @if (!launch().details) {
+      <p class="card-no-details">
+        No details available
+      </p>
+    }
+  </div>
+</div>
